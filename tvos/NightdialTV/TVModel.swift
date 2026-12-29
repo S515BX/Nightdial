@@ -180,6 +180,7 @@ final class TVModel: ObservableObject {
     /// when you come back.
     func phaseChanged(_ p: ScenePhase) {
         if p == .background {
+            layers.removeAll { $0 is MenuState }      // back to the guide or the picture next time, not the menu
             if app.player.state != .idle {
                 resumeOnReturn = true
                 app.player.stop()

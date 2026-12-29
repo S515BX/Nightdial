@@ -3,13 +3,14 @@
 </p>
 
 <p align="center">
-  <b>Nightdial</b> is an IPTV player with a full TV guide for <b>Fire TV</b>, <b>iPhone</b>, <b>iPad</b> and the <b>web</b>.<br>
+  <b>Nightdial</b> is an IPTV player with a full TV guide for <b>Fire TV</b>, <b>Apple TV</b>, <b>iPhone</b>, <b>iPad</b> and the <b>web</b>.<br>
   Sign in with Xtream Codes, an M3U playlist or your own Emby server, browse the guide, watch movies and series, and pause or rewind live TV.
 </p>
 
 <p align="center">
   <a href="https://s515bx.github.io/Nightdial/"><b>Website</b></a> ·
   <a href="https://github.com/S515BX/Nightdial/releases/download/firetv/Nightdial-FireTV.apk"><b>Fire TV app</b></a> ·
+  <a href="https://github.com/S515BX/Nightdial/releases/download/appletv/Nightdial-AppleTV.ipa"><b>Apple TV app</b></a> ·
   <a href="https://github.com/S515BX/Nightdial/releases/download/ios/Nightdial.ipa"><b>iPhone &amp; iPad app</b></a> ·
   <a href="https://s515bx.github.io/Nightdial/app/"><b>Web player</b></a>
 </p>
@@ -39,10 +40,11 @@
 | App | Download | Install with |
 | --- | --- | --- |
 | Fire TV | [Nightdial-FireTV.apk](https://github.com/S515BX/Nightdial/releases/download/firetv/Nightdial-FireTV.apk) | Downloader app (code **7856110**) or adb |
+| Apple TV (tvOS 17+) | [Nightdial-AppleTV.ipa](https://github.com/S515BX/Nightdial/releases/download/appletv/Nightdial-AppleTV.ipa) | [Sideloadly](https://sideloadly.io) (signs it with your Apple ID) |
 | iPhone and iPad | [Nightdial.ipa](https://github.com/S515BX/Nightdial/releases/download/ios/Nightdial.ipa) | [Sideloadly](https://sideloadly.io) (signs it with your Apple ID) |
 | Web | [Web player](https://s515bx.github.io/Nightdial/app/) or the computer version from the [website](https://s515bx.github.io/Nightdial/#web) | A browser; the computer version runs with `node server.js` |
 
-GitHub builds the apps every time something in `ios/` or `firetv/` changes; only builds from `main` are published. Each release lists the file's SHA-256 so you can check your download.
+GitHub builds the apps every time something in `ios/`, `tvos/` or `firetv/` changes; only builds from `main` are published. Each release lists the file's SHA-256 so you can check your download.
 
 ### Fire TV
 
@@ -70,6 +72,16 @@ New builds install over the old one and keep your playlists and favorites.
 
 Nightdial opens on your last channel in full screen; press Back for the guide (turn this off in Settings → Open in full screen). In the channel groups, hold OK on a group to move it: ↑ ↓ move it, OK or Back puts it down.
 
+### Apple TV (Sideloadly)
+
+1. Download `Nightdial-AppleTV.ipa` on your computer and install [Sideloadly](https://sideloadly.io).
+2. Put the computer and the Apple TV on the same network. On the Apple TV, open **Settings → Remotes and Devices → Remote App and Devices** and leave that screen open.
+3. In Sideloadly, choose the Apple TV and type the code it shows to pair.
+4. Drag in `Nightdial-AppleTV.ipa`, enter your Apple ID and press **Start**. If the Apple TV asks for Developer Mode, turn it on in Settings → Privacy & Security.
+5. With a free Apple ID the app lasts 7 days, then needs installing again. Your playlists stay.
+
+The buttons work as on Fire TV: the center button is OK, hold it for channel options, and Back goes to the playing channel, then the groups. MKV movies and channels Apple's player can't show play in the built-in VLC engine.
+
 ### iPhone and iPad (Sideloadly)
 
 1. Download `Nightdial.ipa` on your computer.
@@ -88,6 +100,7 @@ Open the [web player](https://s515bx.github.io/Nightdial/app/). Browsers block p
 
 - `firetv/`: Android TV app for Fire TV (Fire OS 5+). Opens in Android Studio.
 - `ios/`: SwiftUI app (iOS 16+). Open `Nightdial.xcodeproj` in Xcode 27.1+ (the iOS 27.1 SDK, for iPhone Duo) if you have a Mac.
+- `tvos/`: the Apple TV app (tvOS 17+). It shares the iPhone app's core in `ios/Nightdial/`. Run `./fetch-vlckit.sh`, then open `NightdialTV.xcodeproj`.
 - `web/`: the computer version, with a small Node.js relay for your provider.
 - `site/`: the website (home page and web player), published with GitHub Pages.
 - `brand/`: the Nightdial logo (`icon.svg`) and the scripts that render the app icons, the Fire TV banner and this page's banner.
@@ -95,4 +108,4 @@ Open the [web player](https://s515bx.github.io/Nightdial/app/). Browsers block p
 
 Nightdial doesn't include any channels. Use it with a service you subscribe to.
 
-The iPhone and iPad app includes [VLCKit](https://code.videolan.org/videolan/VLCKit) (MobileVLCKit 3.7.5) by VideoLAN, under the GNU LGPL 2.1 or later; its license comes with it, and `ios/fetch-vlckit.sh` downloads the exact build used. Nightdial's own source is all in this repository, so you can rebuild the app with a different VLCKit.
+The iPhone and iPad app includes [VLCKit](https://code.videolan.org/videolan/VLCKit) (MobileVLCKit 3.7.5) by VideoLAN, under the GNU LGPL 2.1 or later; its license comes with it, and `ios/fetch-vlckit.sh` downloads the exact build used. The Apple TV app includes TVVLCKit 3.7.4 under the same license (`tvos/fetch-vlckit.sh`). Nightdial's own source is all in this repository, so you can rebuild the app with a different VLCKit.

@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0f1220">
 <title>Nightdial</title>
-<meta name="description" content="Nightdial is an IPTV player with a full TV guide for Fire TV, iPhone, iPad and the web. Sign in with Xtream Codes, an M3U playlist or your own Emby server.">
+<meta name="description" content="Nightdial is an IPTV player with a full TV guide for Fire TV, Apple TV, iPhone, iPad and the web. Sign in with Xtream Codes, an M3U playlist or your own Emby server.">
 <meta property="og:title" content="Nightdial">
-<meta property="og:description" content="IPTV player with a full TV guide for Fire TV, iPhone, iPad and the web.">
+<meta property="og:description" content="IPTV player with a full TV guide for Fire TV, Apple TV, iPhone, iPad and the web.">
 <meta property="og:image" content="https://s515bx.github.io/Nightdial/social.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -68,7 +68,7 @@ h2{margin:0 0 10px;font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacin
 .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(94,230,196,.12);color:var(--teal)}
 .ic svg{width:22px;height:22px}
 .ic.b{background:rgba(88,166,255,.13);color:var(--blue)}.ic.v{background:rgba(157,140,255,.14);color:var(--violet)}.ic.p{background:rgba(255,122,168,.13);color:var(--pink)}
-.get{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.get{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 @media (max-width:960px){.get{grid-template-columns:1fr}}
 .get .card{display:flex;flex-direction:column;gap:14px;padding:28px}
 .get h3{margin:0;font-size:21px}
@@ -114,10 +114,11 @@ footer a{color:var(--fg2)}
       <p class="lead">Nightdial plays your IPTV subscription with a full TV guide, movies and series, and pause and rewind for live TV. Sign in with Xtream Codes, an M3U playlist, or your own Emby server for your movies and shows.</p>
       <div class="cta">
         <a class="btn primary" href="#firetv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Get it for Fire TV</a>
+        <a class="btn" href="#appletv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Apple TV</a>
         <a class="btn" href="#iphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>iPhone &amp; iPad</a>
         <a class="btn" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Open web player</a>
       </div>
-      <div class="platforms" aria-label="Works on"><span>Fire TV</span><span>iPhone</span><span>iPad</span><span>Web</span></div>
+      <div class="platforms" aria-label="Works on"><span>Fire TV</span><span>Apple TV</span><span>iPhone</span><span>iPad</span><span>Web</span></div>
     </div>
     <div class="art" aria-hidden="true"><div class="glow"></div><img src="icon.svg" alt="" width="340" height="340"></div>
   </div>
@@ -154,6 +155,17 @@ footer a{color:var(--fg2)}
           <p class="or">Or type the full address:</p>
           <span class="url">https://github.com/S515BX/Nightdial/releases/download/firetv/Nightdial-FireTV.apk</span>
           <div class="btns"><a class="btn primary" href="https://github.com/S515BX/Nightdial/releases/download/firetv/Nightdial-FireTV.apk">Download APK</a></div>
+        </div>
+        <div class="card" id="appletv">
+          <div class="ic v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Apple TV</h3>
+          <ol>
+            <li>Download <code>Nightdial-AppleTV.ipa</code> on a computer on the same network, and install <a href="https://sideloadly.io" rel="noopener noreferrer">Sideloadly</a>.</li>
+            <li>On the Apple TV, open Settings → Remotes and Devices → Remote App and Devices. Pick the Apple TV in Sideloadly and type the code it shows.</li>
+            <li>Drag the file in, sign in with your Apple ID and press Start. Turn on Developer Mode if asked.</li>
+          </ol>
+          <p class="note">Needs tvOS 17 or later. With a free Apple ID the app lasts 7 days, then needs installing again.</p>
+          <div class="btns"><a class="btn primary" href="https://github.com/S515BX/Nightdial/releases/download/appletv/Nightdial-AppleTV.ipa">Download IPA</a></div>
         </div>
         <div class="card" id="iphone">
           <div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>

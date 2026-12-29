@@ -173,8 +173,7 @@ final class NightdialTVUITests: XCTestCase {
 
     func test4LiveTV() {
         launch(["-nightdial.vlcAll", "NO"])
-        wait(9)
-        see("banner", 12, "Nightdial opens on the last channel in full screen.")
+        see("banner", 25, "Nightdial opens on the last channel in full screen.")
         shot("40-opens-full-screen")
         press(.menu)
         gone("banner", "Back clears the banner first.")
