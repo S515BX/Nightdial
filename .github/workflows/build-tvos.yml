@@ -2,6 +2,7 @@
 #   https://github.com/<you>/<repo>/releases/download/appletv/Nightdial-AppleTV.ipa
 # The .ipa is unsigned on purpose: Sideloadly signs it with your Apple ID when it installs it.
 # Other branches only build it, and try it out in the Apple TV simulator with a pretend provider.
+# The regular Macs do: unlike the iPhone app, this one doesn't need Xcode 27, whose Macs are often busy.
 name: Build Apple TV app
 
 on:
@@ -17,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 60
     defaults:
       run:
@@ -27,7 +28,7 @@ jobs:
 
       - name: Xcode version
         run: |
-          if [ -d /Applications/Xcode_27.1.app ]; then sudo xcode-select -s /Applications/Xcode_27.1.app; fi
+          ls -d /Applications/Xcode_*.app | tail -12
           xcodebuild -version
           xcodebuild -showsdks | grep -i tv || true
 
@@ -94,7 +95,7 @@ jobs:
   # Small copies of the screenshots are printed in the log.
   try:
     if: github.ref != 'refs/heads/main'
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 75
     defaults:
       run:
@@ -103,7 +104,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Choose Xcode
         run: |
-          if [ -d /Applications/Xcode_27.1.app ]; then sudo xcode-select -s /Applications/Xcode_27.1.app; fi
           xcodebuild -version
           xcrun simctl list runtimes | grep -i tv || true
           xcrun simctl list devices available | grep -i -A8 "tvOS" | head -40 || true
