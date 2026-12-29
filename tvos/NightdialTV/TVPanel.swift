@@ -191,7 +191,7 @@ struct PanelView: View {
         let heights = state.rows.map { Self.height($0, width - inset * 2) }
         let layout = RowLayout(heights)
         let head = headHeight, full: CGFloat = 1040
-        let h = state.place == .drawer ? full : min(state.place == .wide ? 960 : 880, head + layout.total + inset + 12)
+        let h = state.place == .drawer ? full : min(state.place == .wide || state.isLogin ? 1000 : 880, head + layout.total + inset + 12)
         VStack(alignment: .leading, spacing: 0) {
             header.frame(height: head, alignment: .bottomLeading).padding(.horizontal, 14)
             RemoteList(layout: layout, selected: state.index, firstSelectable: state.firstSelectable, lastSelectable: state.lastSelectable, spot: state.spot) { i in

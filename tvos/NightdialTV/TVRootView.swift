@@ -40,8 +40,8 @@ struct TVRootView: View {
             }
             if let text = app.toast {
                 ToastView(text: text)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                    .padding(.bottom, 60)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: full ? .top : .bottom)      // clear of the banner and player panel
+                    .padding(.vertical, 60)
                     .transition(.opacity)
                     .accessibilityIdentifier("toast")
             }
