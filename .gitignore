@@ -15,3 +15,8 @@ firetv/*.apk
 # misc
 .DS_Store
 ios/Vendor/
+# Apple TV
+tvos/build/
+tvos/dd/
+tvos/Payload/
+tvos/Vendor/

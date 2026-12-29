@@ -44,6 +44,14 @@ enum VPNStatus {
 enum ExternalPlayer: String, CaseIterable, Identifiable {
     case builtin, vlc, infuse, nplayer
     var id: String { rawValue }
+    /// The players other apps can open on this device. On Apple TV only Infuse takes links from other apps.
+    static var available: [ExternalPlayer] {
+        #if os(tvOS)
+        return [.builtin, .infuse]
+        #else
+        return allCases
+        #endif
+    }
     var name: String {
         switch self {
         case .builtin: return "Built-in"

@@ -8,43 +8,51 @@
 
 /* Begin PBXBuildFile section */
 		7C1A00000000000000000014 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000013 /* AppModel.swift */; };
-		7C1A00000000000000000016 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000015 /* DemoData.swift */; };
-		7C1A00000000000000000018 /* DemoScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000017 /* DemoScene.swift */; };
-		7C1A0000000000000000001A /* FullScreenPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000019 /* FullScreenPlayer.swift */; };
-		7C1A0000000000000000001C /* GuideGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000001B /* GuideGrid.swift */; };
-		7C1A0000000000000000001E /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000001D /* LoginView.swift */; };
-		7C1A00000000000000000020 /* M3U.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000001F /* M3U.swift */; };
-		7C1A00000000000000000022 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000021 /* Models.swift */; };
-		7C1A00000000000000000024 /* NightdialApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000023 /* NightdialApp.swift */; };
-		7C1A00000000000000000026 /* OnDemand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000025 /* OnDemand.swift */; };
-		7C1A00000000000000000028 /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000027 /* Player.swift */; };
-		7C1A0000000000000000002A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000029 /* RootView.swift */; };
-		7C1A0000000000000000002C /* SceneData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000002B /* SceneData.swift */; };
-		7C1A0000000000000000002E /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000002D /* Sheets.swift */; };
-		7C1A00000000000000000030 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000002F /* Storage.swift */; };
-		7C1A00000000000000000032 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000031 /* Theme.swift */; };
-		7C1A00000000000000000034 /* XtreamClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000033 /* XtreamClient.swift */; };
+		7C1A00000000000000000016 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000015 /* Components.swift */; };
+		7C1A00000000000000000018 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000017 /* DemoData.swift */; };
+		7C1A0000000000000000001A /* DemoScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000019 /* DemoScene.swift */; };
+		7C1A0000000000000000001C /* Emby.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000001B /* Emby.swift */; };
+		7C1A0000000000000000001E /* FullScreenPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000001D /* FullScreenPlayer.swift */; };
+		7C1A00000000000000000020 /* GuideGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000001F /* GuideGrid.swift */; };
+		7C1A00000000000000000022 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000021 /* LoginView.swift */; };
+		7C1A00000000000000000024 /* M3U.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000023 /* M3U.swift */; };
+		7C1A00000000000000000026 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000025 /* Models.swift */; };
+		7C1A00000000000000000028 /* NightdialApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000027 /* NightdialApp.swift */; };
+		7C1A0000000000000000002A /* OnDemand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000029 /* OnDemand.swift */; };
+		7C1A0000000000000000002C /* OnDemandModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000002B /* OnDemandModel.swift */; };
+		7C1A0000000000000000002E /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000002D /* Player.swift */; };
+		7C1A00000000000000000030 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000002F /* RootView.swift */; };
+		7C1A00000000000000000032 /* SceneData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000031 /* SceneData.swift */; };
+		7C1A00000000000000000034 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000033 /* Sheets.swift */; };
+		7C1A00000000000000000036 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000035 /* Storage.swift */; };
+		7C1A00000000000000000038 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000037 /* Theme.swift */; };
+		7C1A0000000000000000003A /* VodPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000039 /* VodPlayer.swift */; };
+		7C1A0000000000000000003C /* XtreamClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1A0000000000000000003B /* XtreamClient.swift */; };
 		7C1A00000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7C1A00000000000000000010 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		7C1A00000000000000000013 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000015 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000017 /* DemoScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoScene.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000019 /* FullScreenPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenPlayer.swift; sourceTree = "<group>"; };
-		7C1A0000000000000000001B /* GuideGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideGrid.swift; sourceTree = "<group>"; };
-		7C1A0000000000000000001D /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		7C1A0000000000000000001F /* M3U.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = M3U.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000021 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000023 /* NightdialApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightdialApp.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000025 /* OnDemand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDemand.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000027 /* Player.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000029 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
-		7C1A0000000000000000002B /* SceneData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneData.swift; sourceTree = "<group>"; };
-		7C1A0000000000000000002D /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
-		7C1A0000000000000000002F /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000031 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
-		7C1A00000000000000000033 /* XtreamClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XtreamClient.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000015 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000017 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000019 /* DemoScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoScene.swift; sourceTree = "<group>"; };
+		7C1A0000000000000000001B /* Emby.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Emby.swift; sourceTree = "<group>"; };
+		7C1A0000000000000000001D /* FullScreenPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenPlayer.swift; sourceTree = "<group>"; };
+		7C1A0000000000000000001F /* GuideGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideGrid.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000021 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000023 /* M3U.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = M3U.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000025 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000027 /* NightdialApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightdialApp.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000029 /* OnDemand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDemand.swift; sourceTree = "<group>"; };
+		7C1A0000000000000000002B /* OnDemandModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDemandModel.swift; sourceTree = "<group>"; };
+		7C1A0000000000000000002D /* Player.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
+		7C1A0000000000000000002F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000031 /* SceneData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneData.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000033 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000035 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000037 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		7C1A00000000000000000039 /* VodPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VodPlayer.swift; sourceTree = "<group>"; };
+		7C1A0000000000000000003B /* XtreamClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XtreamClient.swift; sourceTree = "<group>"; };
 		7C1A00000000000000000010 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7C1A00000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7C1A00000000000000000005 /* Nightdial.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nightdial.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -73,22 +81,26 @@
 			isa = PBXGroup;
 			children = (
 				7C1A00000000000000000013 /* AppModel.swift */,
-				7C1A00000000000000000015 /* DemoData.swift */,
-				7C1A00000000000000000017 /* DemoScene.swift */,
-				7C1A00000000000000000019 /* FullScreenPlayer.swift */,
-				7C1A0000000000000000001B /* GuideGrid.swift */,
-				7C1A0000000000000000001D /* LoginView.swift */,
-				7C1A0000000000000000001F /* M3U.swift */,
-				7C1A00000000000000000021 /* Models.swift */,
-				7C1A00000000000000000023 /* NightdialApp.swift */,
-				7C1A00000000000000000025 /* OnDemand.swift */,
-				7C1A00000000000000000027 /* Player.swift */,
-				7C1A00000000000000000029 /* RootView.swift */,
-				7C1A0000000000000000002B /* SceneData.swift */,
-				7C1A0000000000000000002D /* Sheets.swift */,
-				7C1A0000000000000000002F /* Storage.swift */,
-				7C1A00000000000000000031 /* Theme.swift */,
-				7C1A00000000000000000033 /* XtreamClient.swift */,
+				7C1A00000000000000000015 /* Components.swift */,
+				7C1A00000000000000000017 /* DemoData.swift */,
+				7C1A00000000000000000019 /* DemoScene.swift */,
+				7C1A0000000000000000001B /* Emby.swift */,
+				7C1A0000000000000000001D /* FullScreenPlayer.swift */,
+				7C1A0000000000000000001F /* GuideGrid.swift */,
+				7C1A00000000000000000021 /* LoginView.swift */,
+				7C1A00000000000000000023 /* M3U.swift */,
+				7C1A00000000000000000025 /* Models.swift */,
+				7C1A00000000000000000027 /* NightdialApp.swift */,
+				7C1A00000000000000000029 /* OnDemand.swift */,
+				7C1A0000000000000000002B /* OnDemandModel.swift */,
+				7C1A0000000000000000002D /* Player.swift */,
+				7C1A0000000000000000002F /* RootView.swift */,
+				7C1A00000000000000000031 /* SceneData.swift */,
+				7C1A00000000000000000033 /* Sheets.swift */,
+				7C1A00000000000000000035 /* Storage.swift */,
+				7C1A00000000000000000037 /* Theme.swift */,
+				7C1A00000000000000000039 /* VodPlayer.swift */,
+				7C1A0000000000000000003B /* XtreamClient.swift */,
 				7C1A00000000000000000010 /* Assets.xcassets */,
 				7C1A00000000000000000012 /* Info.plist */,
 			);
@@ -173,22 +185,26 @@
 			buildActionMask = 2147483647;
 			files = (
 				7C1A00000000000000000014 /* AppModel.swift in Sources */,
-				7C1A00000000000000000016 /* DemoData.swift in Sources */,
-				7C1A00000000000000000018 /* DemoScene.swift in Sources */,
-				7C1A0000000000000000001A /* FullScreenPlayer.swift in Sources */,
-				7C1A0000000000000000001C /* GuideGrid.swift in Sources */,
-				7C1A0000000000000000001E /* LoginView.swift in Sources */,
-				7C1A00000000000000000020 /* M3U.swift in Sources */,
-				7C1A00000000000000000022 /* Models.swift in Sources */,
-				7C1A00000000000000000024 /* NightdialApp.swift in Sources */,
-				7C1A00000000000000000026 /* OnDemand.swift in Sources */,
-				7C1A00000000000000000028 /* Player.swift in Sources */,
-				7C1A0000000000000000002A /* RootView.swift in Sources */,
-				7C1A0000000000000000002C /* SceneData.swift in Sources */,
-				7C1A0000000000000000002E /* Sheets.swift in Sources */,
-				7C1A00000000000000000030 /* Storage.swift in Sources */,
-				7C1A00000000000000000032 /* Theme.swift in Sources */,
-				7C1A00000000000000000034 /* XtreamClient.swift in Sources */,
+				7C1A00000000000000000016 /* Components.swift in Sources */,
+				7C1A00000000000000000018 /* DemoData.swift in Sources */,
+				7C1A0000000000000000001A /* DemoScene.swift in Sources */,
+				7C1A0000000000000000001C /* Emby.swift in Sources */,
+				7C1A0000000000000000001E /* FullScreenPlayer.swift in Sources */,
+				7C1A00000000000000000020 /* GuideGrid.swift in Sources */,
+				7C1A00000000000000000022 /* LoginView.swift in Sources */,
+				7C1A00000000000000000024 /* M3U.swift in Sources */,
+				7C1A00000000000000000026 /* Models.swift in Sources */,
+				7C1A00000000000000000028 /* NightdialApp.swift in Sources */,
+				7C1A0000000000000000002A /* OnDemand.swift in Sources */,
+				7C1A0000000000000000002C /* OnDemandModel.swift in Sources */,
+				7C1A0000000000000000002E /* Player.swift in Sources */,
+				7C1A00000000000000000030 /* RootView.swift in Sources */,
+				7C1A00000000000000000032 /* SceneData.swift in Sources */,
+				7C1A00000000000000000034 /* Sheets.swift in Sources */,
+				7C1A00000000000000000036 /* Storage.swift in Sources */,
+				7C1A00000000000000000038 /* Theme.swift in Sources */,
+				7C1A0000000000000000003A /* VodPlayer.swift in Sources */,
+				7C1A0000000000000000003C /* XtreamClient.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

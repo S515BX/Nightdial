@@ -4,6 +4,8 @@ import SwiftUI
 import UIKit
 #if canImport(MobileVLCKit)
 import MobileVLCKit
+#elseif canImport(TVVLCKit)
+import TVVLCKit
 #endif
 
 /// Wraps one AVPlayer shared by the preview window and the full-screen view.
@@ -16,7 +18,7 @@ final class PlayerController: ObservableObject {
     @Published var isMuted = false {
         didSet {
             player.isMuted = isMuted
-            #if canImport(MobileVLCKit)
+            #if canImport(MobileVLCKit) || canImport(TVVLCKit)
             vlcBackend?.player.audio?.isMuted = isMuted
             #endif
         }
@@ -28,7 +30,7 @@ final class PlayerController: ObservableObject {
     enum Engine { case av, vlc }
     @Published private(set) var engine: Engine = .av { didSet { if engine != oldValue { placeVLC(); applyVLCAspect() } } }
     static var hasVLC: Bool {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         return true
         #else
         return false
@@ -36,7 +38,7 @@ final class PlayerController: ObservableObject {
     }
     /// Holds the view VLC draws into; it moves into whichever video surface is in front.
     let vlcView = VLCHolderView()
-    #if canImport(MobileVLCKit)
+    #if canImport(MobileVLCKit) || canImport(TVVLCKit)
     private var vlcBackend: VLCBackend?
     #endif
     /// The channel being played (to remember that it needs VLC) and the link VLC opens (the provider's original
@@ -221,7 +223,7 @@ final class PlayerController: ObservableObject {
     }
 
     var timeInfo: TimeInfo {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         if engine == .vlc, let b = vlcBackend {
             // VLC: a recording (catch-up) can be scrubbed; live TV can't
             let length = Double(b.player.media?.length.intValue ?? 0) / 1000, pos = Double(b.player.time.intValue) / 1000
@@ -246,7 +248,7 @@ final class PlayerController: ObservableObject {
     }
 
     func setPaused(_ paused: Bool) {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         if engine == .vlc, let b = vlcBackend {
             if paused { b.player.pause() } else { b.player.play() }
             isPaused = paused
@@ -260,7 +262,7 @@ final class PlayerController: ObservableObject {
 
     /// Jumps within what the stream keeps; stays a few seconds short of the live edge.
     func skip(by seconds: Double) {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         if engine == .vlc, let b = vlcBackend {
             let s = Int32(abs(seconds).rounded())
             if seconds > 0 { b.player.jumpForward(s) } else { b.player.jumpBackward(s) }
@@ -408,7 +410,7 @@ final class PlayerController: ObservableObject {
     }
 
     func selectAudio(_ index: Int) {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         if engine == .vlc, let b = vlcBackend {
             let ids = (b.player.audioTrackIndexes ?? []).compactMap { ($0 as? NSNumber)?.int32Value }.filter { $0 >= 0 }
             guard ids.indices.contains(index) else { return }
@@ -483,11 +485,16 @@ final class PlayerController: ObservableObject {
     private static let vlcKeysKey = "nightdial.vlcChannels"
     private static let vlcGroupsKey = "nightdial.vlcGroups"
     private static let avKeysKey = "nightdial.avChannels"
+    #if os(tvOS)
+    private static let remembered = 300     // Apple TV gives an app much less room for settings
+    #else
+    private static let remembered = 1000
+    #endif
     private static func list(_ k: String) -> [String] { UserDefaults.standard.stringArray(forKey: k) ?? [] }
     private static func put(_ value: String, in k: String, _ on: Bool) {
         var keys = list(k).filter { $0 != value }
         if on { keys.insert(value, at: 0) }
-        UserDefaults.standard.set(Array(keys.prefix(1000)), forKey: k)
+        UserDefaults.standard.set(Array(keys.prefix(remembered)), forKey: k)
     }
 
     /// Plays in VLC: a channel you set to Apple's player never does; one that needed VLC (or you picked VLC) does;
@@ -541,7 +548,7 @@ final class PlayerController: ObservableObject {
     }
 
     private func startVLC(_ url: URL) {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         player.pause()
         player.replaceCurrentItem(with: nil)
         state = .loading
@@ -585,7 +592,7 @@ final class PlayerController: ObservableObject {
 
     /// VLC's stop waits for its own threads, which can need the main thread: never stop it on the main thread.
     private func retireVLC() {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         guard let b = vlcBackend else { return }
         vlcBackend = nil
         b.onState = nil
@@ -598,7 +605,7 @@ final class PlayerController: ObservableObject {
         #endif
     }
 
-    #if canImport(MobileVLCKit)
+    #if canImport(MobileVLCKit) || canImport(TVVLCKit)
     private func vlcStateChanged(_ s: VLCMediaPlayerState) {
         guard engine == .vlc else { return }
         // VLC reports buffering and playing many times a second on live streams: only real changes update the screen
@@ -619,7 +626,7 @@ final class PlayerController: ObservableObject {
     #endif
 
     private func refreshVLCInfo() {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         guard let b = vlcBackend else { return }
         var out: [String] = []
         let size = b.player.videoSize
@@ -659,7 +666,7 @@ final class PlayerController: ObservableObject {
 
     /// Picture shape in VLC, the same choices as Apple's player.
     private func applyVLCAspect() {
-        #if canImport(MobileVLCKit)
+        #if canImport(MobileVLCKit) || canImport(TVVLCKit)
         guard let b = vlcBackend else { return }
         let size = vlcView.bounds.size
         let viewRatio: String? = size.width > 0 && size.height > 0 ? "\(Int(size.width.rounded())):\(Int(size.height.rounded()))" : nil
@@ -758,7 +765,7 @@ final class VLCDrawableView: UIView {
     }
 }
 
-#if canImport(MobileVLCKit)
+#if canImport(MobileVLCKit) || canImport(TVVLCKit)
 /// VLC's player (VLCKit, LGPL 2.1). Its callbacks arrive on the main thread.
 final class VLCBackend: NSObject, VLCMediaPlayerDelegate {
     let player = VLCMediaPlayer()
@@ -862,6 +869,7 @@ struct VideoSurface: UIViewRepresentable {
     }
 }
 
+#if os(iOS)
 /// Picture in Picture for the full-screen player.
 final class PiPController: NSObject, ObservableObject, AVPictureInPictureControllerDelegate {
     @Published private(set) var isActive = false
@@ -903,3 +911,4 @@ struct AirPlayButton: UIViewRepresentable {
 
     func updateUIView(_ uiView: AVRoutePickerView, context: Context) {}
 }
+#endif

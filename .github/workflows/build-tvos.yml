@@ -1,0 +1,145 @@
+# Builds the Apple TV app on a GitHub-hosted Mac. On the main branch it also puts it on the "appletv" release:
+#   https://github.com/<you>/<repo>/releases/download/appletv/Nightdial-AppleTV.ipa
+# The .ipa is unsigned on purpose: Sideloadly signs it with your Apple ID when it installs it.
+# Other branches only build it, and try it out in the Apple TV simulator with a pretend provider.
+name: Build Apple TV app
+
+on:
+  push:
+    paths:
+      - "tvos/**"
+      - "ios/Nightdial/**"
+      - ".github/workflows/build-tvos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: tvos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: |
+          if [ -d /Applications/Xcode_27.1.app ]; then sudo xcode-select -s /Applications/Xcode_27.1.app; fi
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i tv || true
+
+      # VLCKit plays channels and movies Apple's player can't show
+      - uses: actions/cache@v4
+        with:
+          path: tvos/Vendor
+          key: tvvlckit-3.7.4
+      - name: Get VLCKit
+        run: ./fetch-vlckit.sh
+
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild -project NightdialTV.xcodeproj -target NightdialTV -configuration Release -sdk appletvos \
+            SYMROOT="$PWD/build" \
+            DEVELOPMENT_TEAM="" CODE_SIGN_IDENTITY="" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build > build.log 2>&1 || { grep -E "error:|error " build.log | sort -u | head -120; tail -5 build.log; exit 1; }
+          grep -E "warning: .*(NightdialTV|Shared|App Icon|Top Shelf)" build.log | sort -u | head -20 || true
+
+      - name: Check the app
+        run: |
+          app=build/Release-appletvos/NightdialTV.app
+          bin="$app/Frameworks/TVVLCKit.framework/TVVLCKit"
+          otool -L "$app/NightdialTV" | grep -q "TVVLCKit.framework/TVVLCKit"
+          otool -l "$app/NightdialTV" | grep -A2 LC_RPATH | grep -q "@executable_path/Frameworks"
+          lipo -archs "$bin"; lipo -archs "$app/NightdialTV"
+          if [ "$(lipo -archs "$bin")" != "arm64" ]; then lipo "$bin" -thin arm64 -output "$bin.arm64" && mv "$bin.arm64" "$bin"; fi
+          test -x "$bin"
+          test -f "$app/Assets.car"
+          plutil -p "$app/Info.plist"
+          du -sh "$app"
+
+      - name: Package Nightdial-AppleTV.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-appletvos/NightdialTV.app Payload/
+          zip -qry Nightdial-AppleTV.ipa Payload
+          ls -lh Nightdial-AppleTV.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nightdial-AppleTV-ipa
+          path: tvos/Nightdial-AppleTV.ipa
+          if-no-files-found: error
+
+      - name: Publish to Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          SHA=$(shasum -a 256 Nightdial-AppleTV.ipa | cut -d' ' -f1)
+          NOTES="Newest Nightdial build for Apple TV (unsigned). Install it with Sideloadly, which signs it with your Apple ID.
+
+          SHA-256 of Nightdial-AppleTV.ipa: \`$SHA\`"
+          gh release view appletv >/dev/null 2>&1 || gh release create appletv --target "$GITHUB_SHA" --latest=false --title "Nightdial for Apple TV" --notes "$NOTES"
+          gh release edit appletv --title "Nightdial for Apple TV" --notes "$NOTES"
+          gh release upload appletv Nightdial-AppleTV.ipa --clobber
+          echo "### Download Nightdial-AppleTV.ipa" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/${GH_REPO}/releases/download/appletv/Nightdial-AppleTV.ipa" >> "$GITHUB_STEP_SUMMARY"
+
+  # Tries the app in the Apple TV simulator: the remote's buttons, signing in, live TV, VLC, catch-up and movies.
+  # Small copies of the screenshots are printed in the log.
+  try:
+    if: github.ref != 'refs/heads/main'
+    runs-on: xcode-27
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: tvos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.1.app ]; then sudo xcode-select -s /Applications/Xcode_27.1.app; fi
+          xcodebuild -version
+          xcrun simctl list runtimes | grep -i tv || true
+          xcrun simctl list devices available | grep -i -A8 "tvOS" | head -40 || true
+      - uses: actions/cache@v4
+        with:
+          path: tvos/Vendor
+          key: tvvlckit-3.7.4
+      - name: Get VLCKit
+        run: ./fetch-vlckit.sh
+      - name: Build for the simulator
+        run: |
+          xcodebuild build-for-testing -project NightdialTV.xcodeproj -scheme NightdialTV -destination 'generic/platform=tvOS Simulator' \
+            -derivedDataPath dd ARCHS=arm64 CODE_SIGN_IDENTITY="-" > sim.log 2>&1 || { grep -E "error:|error " sim.log | sort -u | head -120; tail -5 sim.log; exit 1; }
+      - name: Start the pretend provider
+        run: |
+          which ffmpeg || HOMEBREW_NO_AUTO_UPDATE=1 brew install ffmpeg > brew.log 2>&1 || tail -5 brew.log
+          bash UITests/make_clips.sh /tmp/clips | tail -4
+          cp ../brand/out/icon-512-rounded.png /tmp/clips/logo.png
+          nohup python3 UITests/mock_provider.py /tmp/clips 8099 > /tmp/mock.log 2>&1 &
+          sleep 2; curl -s "http://127.0.0.1:8099/player_api.php?username=demo&password=demo" | head -c 120
+      - name: Try it with the remote
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; l=[(k,x) for k,v in d.items() if 'tvOS' in k for x in v if 'Apple TV' in x['name']]; l.sort(key=lambda t:('4K' in t[1]['name'], t[0])); print(l[-1][1]['udid'])")
+          xcrun simctl boot "$id" || true
+          xcrun simctl bootstatus "$id" -b | tail -1
+          xcodebuild test-without-building -project NightdialTV.xcodeproj -scheme NightdialTV -destination "id=$id" -derivedDataPath dd \
+            > test.log 2>&1 && echo "ALL PASSED" || echo "SOME FAILED"
+          grep -E "error:|passed|failed|Executed|crash" test.log | grep -v "^    t =" | cut -c1-400 | tail -80
+          xcrun simctl spawn "$id" log show --last 25m --style compact --predicate 'process == "NightdialTV" AND messageType >= 16' 2>/dev/null | tail -25 | cut -c1-300 || true
+          ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i nightdial | head -3 | while read -r f; do echo "CRASH $f"; head -c 6000 ~/Library/Logs/DiagnosticReports/"$f"; done
+      - name: Screenshots
+        if: always()
+        run: |
+          cd /tmp/nightdial-shots && ls
+          for f in *.png; do
+            sips -s format jpeg -s formatOptions 62 --resampleWidth 1200 "$f" --out "${f%.png}.jpg" > /dev/null
+            echo "SHOT-BEGIN ${f%.png}"; base64 -i "${f%.png}.jpg" | fold -w 4000; echo "SHOT-END"
+          done
+          echo "provider log:"; tail -40 /tmp/mock.log | cut -c1-200

@@ -1,30 +1,6 @@
 import SwiftUI
 import UIKit
 
-/// Everything the guide grid needs to draw one frame.
-struct GuideSnapshot {
-    var channels: [Channel]
-    var listRevision: Int
-    var epg: [String: [Program]]
-    var epgState: [String: EPGLoad]
-    var epgRevision: Int
-    var isXtream: Bool
-    var focusIndex: Int
-    var focusStart: Date?
-    var playingId: String?
-    var favorites: Set<String>
-    var now: Date
-    var clock24: Bool
-    var compact: Bool
-    var rangeStart: Date
-    var rangeEnd: Date
-    var scrollToken: Int
-    var jumpNowToken: Int
-    var groupTitle: String
-    var emptyText: String
-    var scale: CGFloat = 1
-}
-
 struct GuideGrid: UIViewRepresentable {
     let snapshot: GuideSnapshot
     var onTapProgram: @MainActor (Int, Program?) -> Void
@@ -697,29 +673,6 @@ final class LogoView: UIView {
     }
 }
 
-final class ImageCache {
-    static let shared = ImageCache()
-    private let cache = NSCache<NSURL, UIImage>()
-    private var failed = Set<URL>()
-    private var waiting: [URL: [(UIImage?) -> Void]] = [:]
-
-    func load(_ url: URL, _ done: @escaping (UIImage?) -> Void) {
-        if let image = cache.object(forKey: url as NSURL) { done(image); return }
-        if failed.contains(url) { done(nil); return }
-        if waiting[url] != nil { waiting[url]?.append(done); return }
-        waiting[url] = [done]
-        URLSession.shared.dataTask(with: url) { data, _, _ in
-            let image = data.flatMap { UIImage(data: $0) }
-            DispatchQueue.main.async {
-                let shared = ImageCache.shared
-                if let image { shared.cache.setObject(image, forKey: url as NSURL) } else { shared.failed.insert(url) }
-                let callbacks = shared.waiting.removeValue(forKey: url) ?? []
-                for cb in callbacks { cb(image) }
-            }
-        }.resume()
-    }
-}
-
 final class ChannelHeaderView: UICollectionReusableView {
     private let tile = UIView()
     private let marker = UIView()
@@ -731,10 +684,8 @@ final class ChannelHeaderView: UICollectionReusableView {
     private let bottomLine = UIView()
     var onTap: (@MainActor () -> Void)?
     var onLongPress: (@MainActor () -> Void)?
-    /// Digits in the longest channel number of the list, so numbers line up and never run into the logos.
-    static var maxDigits = 3
     private static func numberWidth(_ font: UIFont) -> CGFloat {
-        ceil((String(repeating: "8", count: max(1, maxDigits)) as NSString).size(withAttributes: [.font: font]).width) + 2
+        ceil((String(repeating: "8", count: max(1, GuideMetrics.maxDigits)) as NSString).size(withAttributes: [.font: font]).width) + 2
     }
 
     override init(frame: CGRect) {

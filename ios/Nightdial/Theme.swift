@@ -2,6 +2,14 @@ import SwiftUI
 import UIKit
 import CoreText
 
+/// Points per design unit. The Apple TV app is laid out like the Fire TV app, on a 960 x 540 design; an Apple TV's
+/// screen is 1920 x 1080 points, so its fonts and shared pieces are drawn at twice the size.
+#if os(tvOS)
+let dp: CGFloat = 2
+#else
+let dp: CGFloat = 1
+#endif
+
 extension UIColor {
     convenience init(hex: UInt32, alpha: CGFloat = 1) {
         self.init(red: CGFloat((hex >> 16) & 0xFF) / 255,
@@ -369,7 +377,7 @@ enum TFont {
     /// Headings and guide text in the chosen font, scaled for the chosen size.
     static func cond(_ size: CGFloat, _ weight: UIFont.Weight = .semibold) -> UIFont {
         let look = Look.shared
-        let s = size * look.fontScale
+        let s = size * look.fontScale * dp
         if let face = look.face(weight), let f = UIFont(name: face, size: s) { return f }
         return UIFont.systemFont(ofSize: s, weight: weight)
     }
@@ -378,7 +386,7 @@ enum TFont {
     static func ui(_ size: CGFloat, _ weight: UIFont.Weight = .regular) -> UIFont { cond(size, weight) }
 
     static func digits(_ size: CGFloat, _ weight: UIFont.Weight = .medium) -> UIFont {
-        UIFont.monospacedDigitSystemFont(ofSize: size * Look.shared.sizeScale, weight: weight)
+        UIFont.monospacedDigitSystemFont(ofSize: size * Look.shared.sizeScale * dp, weight: weight)
     }
 
     /// The demo's on-screen TV graphics keep a broadcast look whatever font is chosen.
@@ -458,6 +466,7 @@ enum Fmt {
     }
 }
 
+#if os(iOS)
 // MARK: - iPhone Duo's fold
 
 /// Where iPhone Duo's fold crosses a view, in that view's own coordinates (with the system's margins around it), so
@@ -481,3 +490,4 @@ extension GeometryProxy {
         return nil
     }
 }
+#endif

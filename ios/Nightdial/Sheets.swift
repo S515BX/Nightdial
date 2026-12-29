@@ -295,7 +295,7 @@ struct SettingsSheet: View {
                         ForEach(PlayerController.aspects.indices, id: \.self) { i in Text(PlayerController.aspects[i].1).tag(PlayerController.aspects[i].0) }
                     }
                     Picker("Video player", selection: $model.externalPlayer) {
-                        ForEach(ExternalPlayer.allCases) { p in Text(p.name).tag(p) }
+                        ForEach(ExternalPlayer.available) { p in Text(p.name).tag(p) }
                     }
                     Toggle("Open in full screen", isOn: $model.startFullScreen)
                     if PlayerController.hasVLC {
@@ -779,40 +779,6 @@ struct ThemesSheet: View {
         }
     }
 }
-
-/// A tiny drawing of a theme: its room, side menu, highlight pill and accent.
-struct ThemePreview: View {
-    let theme: ThemeDef
-
-    var body: some View {
-        let c = { (h: UInt32) in Color(uiColor: UIColor(hex: h)) }
-        ZStack(alignment: .topLeading) {
-            c(theme.bg)
-            if let a = theme.glowA { RadialGradient(colors: [Color(uiColor: UIColor(hex: a, alpha: 0.5)), .clear], center: .topLeading, startRadius: 0, endRadius: 70) }
-            if let b = theme.glowB { RadialGradient(colors: [Color(uiColor: UIColor(hex: b, alpha: 0.4)), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 70) }
-            GeometryReader { g in
-                let side = g.size.width * 0.15
-                RoundedRectangle(cornerRadius: 5).fill(c(Hex.mix(theme.panel, 0xFFFFFF, 0.07)))
-                    .frame(width: side, height: g.size.height - 14).offset(x: 7, y: 7)
-                RoundedRectangle(cornerRadius: 5).fill(c(theme.hl ?? 0xFFFFFF))
-                    .frame(width: g.size.width - side - 20, height: 10).offset(x: side + 13, y: 7)
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 5).fill(c(Hex.mix(theme.panel, 0xFFFFFF, 0.07)))
-                    RoundedRectangle(cornerRadius: 5).fill(LinearGradient(colors: [c(theme.accent).opacity(0), c(theme.accent).opacity(0.6)], startPoint: .leading, endPoint: .trailing))
-                        .frame(width: (g.size.width - side - 20) * 0.62)
-                }
-                .frame(width: g.size.width - side - 20, height: 18).offset(x: side + 13, y: g.size.height - 25)
-                if let glyph = theme.glyph {
-                    Image(glyph).renderingMode(.template).resizable().scaledToFit()
-                        .foregroundStyle(c(theme.glyphColor ?? theme.accent))
-                        .frame(width: 15, height: 15).offset(x: g.size.width - 21, y: 22)
-                }
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-    }
-}
-
 
 /// Settings → Playlist options: things that belong to this playlist only.
 @MainActor

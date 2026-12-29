@@ -482,7 +482,7 @@ final class AppModel: ObservableObject {
         }
         byId = Dictionary(channels.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         numberDigits = min(6, channels.map { String($0.num).count }.max() ?? 3)
-        ChannelHeaderView.maxDigits = numberDigits
+        GuideMetrics.maxDigits = numberDigits
     }
 
     // MARK: Channel options (touch and hold a channel)
@@ -752,7 +752,11 @@ final class AppModel: ObservableObject {
     var emptyText: String {
         switch groupId {
         case _ where provider == nil: return "No playlist yet.\nAdd one to start watching."
+        #if os(tvOS)
+        case "fav": return "No favorites yet.\nHold the center button on a channel, or use Edit channels to pick some."
+        #else
         case "fav": return "No favorites yet.\nTouch and hold a channel, or use Edit channels to pick some."
+        #endif
         case "recent": return "Nothing watched yet.\nChannels you watch show up here."
         default: return "No channels in this group."
         }
@@ -1266,6 +1270,71 @@ final class AppModel: ObservableObject {
         }
     }
 
+    #if os(tvOS)
+    // MARK: Guide with a remote (Apple TV)
+
+    /// Up and down: another channel, at the same time in the guide.
+    @discardableResult
+    func moveRow(_ d: Int) -> Bool {
+        guard !list.isEmpty else { return false }
+        let i = max(0, min(list.count - 1, focusIndex + d))
+        guard i != focusIndex else { return false }
+        focusIndex = i
+        if focusFollowsNow { focusTime = Date() }
+        scrollToken += 1
+        return true
+    }
+
+    /// Left and right: the show before or after on this channel, from 12 hours ago up to the end of the guide.
+    func moveProgram(_ d: Int) {
+        guard let ch = focusedChannel else { return }
+        guard let p = focusedProgram else { shiftTime(d, 1800); return }
+        let n = epg[ch.id]?.neighbor(of: p, d)
+        if let n, d > 0 ? n.start < rangeEnd : n.end > rangeStart {
+            focusFollowsNow = n.isNow(Date())
+            focusTime = focusFollowsNow ? Date() : max(n.start, rangeStart)
+        }
+        scrollToken += 1
+    }
+
+    /// Channels without listings move through time half an hour at a step.
+    private func shiftTime(_ d: Int, _ step: TimeInterval) {
+        guard let ch = focusedChannel else { return }
+        let from = focusFollowsNow ? Date() : focusTime
+        let t = max(rangeStart, min(rangeEnd.addingTimeInterval(-60), from.addingTimeInterval(Double(d) * step)))
+        let p = epg[ch.id]?.program(containing: t)
+        focusFollowsNow = p.map { $0.isNow(Date()) } ?? (abs(t.timeIntervalSinceNow) < 60)
+        focusTime = focusFollowsNow ? Date() : (p.map { max($0.start, rangeStart) } ?? t)
+        scrollToken += 1
+    }
+
+    /// Back in the guide first returns to the channel that's playing, now. False when you're already there.
+    func guideHome() -> Bool {
+        guard !list.isEmpty else { return false }
+        let target = list.firstIndex(where: { $0.id == playingId }) ?? focusIndex
+        if focusIndex == target && focusFollowsNow { return false }
+        focusIndex = target
+        jumpToNow()
+        return true
+    }
+
+    /// The channels around a row of the list, to load their guide.
+    func epgWindow(around i: Int) -> [String] {
+        let base = list.isEmpty ? channels : list
+        guard !base.isEmpty else { return [] }
+        let a = max(0, min(base.count - 1, i - 8)), b = min(base.count - 1, max(a, i + 10))
+        return base[a...b].map { $0.id }
+    }
+
+    /// Puts the guide's highlight on a channel (and a program, or what's on now).
+    func focusGuide(on ch: Channel, program p: Program? = nil) {
+        if !list.contains(where: { $0.id == ch.id }) { applyGroup("all") }
+        guard let i = list.firstIndex(where: { $0.id == ch.id }) else { return }
+        setFocus(i, p)
+        scrollToken += 1
+    }
+    #endif
+
     // MARK: Snapshot for the UIKit guide grid
 
     var guideSnapshot: GuideSnapshot {
@@ -1278,6 +1347,7 @@ final class AppModel: ObservableObject {
             isXtream: provider?.kind == .xtream || guideFileLoading,
             focusIndex: focusIndex,
             focusStart: focusedProgram?.start,
+            focusTime: focusTime,
             playingId: playingId,
             favorites: favorites,
             now: now,

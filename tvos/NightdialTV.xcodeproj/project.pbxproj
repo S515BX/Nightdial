@@ -1,0 +1,852 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7D2B00000000000000000022 /* build shared AppModel.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000001;
+		};
+		7D2B00000000000000000023 /* build shared Components.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000002;
+		};
+		7D2B00000000000000000024 /* build shared DemoData.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000003;
+		};
+		7D2B00000000000000000025 /* build shared DemoScene.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000004;
+		};
+		7D2B00000000000000000026 /* build shared Emby.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000005;
+		};
+		7D2B00000000000000000027 /* build shared M3U.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000006;
+		};
+		7D2B00000000000000000028 /* build shared Models.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000007;
+		};
+		7D2B00000000000000000029 /* build shared OnDemandModel.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000008;
+		};
+		7D2B0000000000000000002A /* build shared Player.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000009;
+		};
+		7D2B0000000000000000002B /* build shared SceneData.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000000A;
+		};
+		7D2B0000000000000000002C /* build shared Storage.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000000B;
+		};
+		7D2B0000000000000000002D /* build shared Theme.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000000C;
+		};
+		7D2B0000000000000000002E /* build shared VodPlayer.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000000D;
+		};
+		7D2B0000000000000000002F /* build shared XtreamClient.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000000E;
+		};
+		7D2B00000000000000000030 /* build own NightdialTVApp.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000000F;
+		};
+		7D2B00000000000000000031 /* build own Remote.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000010;
+		};
+		7D2B00000000000000000032 /* build own TVFullScreen.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000011;
+		};
+		7D2B00000000000000000033 /* build own TVGuide.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000012;
+		};
+		7D2B00000000000000000034 /* build own TVKit.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000013;
+		};
+		7D2B00000000000000000035 /* build own TVLibrary.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000014;
+		};
+		7D2B00000000000000000036 /* build own TVMenu.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000015;
+		};
+		7D2B00000000000000000037 /* build own TVModel.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000016;
+		};
+		7D2B00000000000000000038 /* build own TVMovies.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000017;
+		};
+		7D2B00000000000000000039 /* build own TVPanel.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000018;
+		};
+		7D2B0000000000000000003A /* build own TVPanels.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B00000000000000000019;
+		};
+		7D2B0000000000000000003B /* build own TVRootView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000001A;
+		};
+		7D2B0000000000000000003C /* build own TVTitle.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000001B;
+		};
+		7D2B0000000000000000003D /* build test NightdialTVUITests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000001C;
+		};
+		7D2B0000000000000000003E /* build shared assets */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000001D;
+		};
+		7D2B0000000000000000003F /* build icons */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D2B0000000000000000001E;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7D2B0000000000000000004F /* proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D2B0000000000000000004E;
+			proxyType = 1;
+			remoteGlobalIDString = 7D2B0000000000000000004D;
+			remoteInfo = NightdialTV;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		7D2B00000000000000000001 /* ref shared AppModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AppModel.swift;
+			path = ../ios/Nightdial/AppModel.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B00000000000000000002 /* ref shared Components.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Components.swift;
+			path = ../ios/Nightdial/Components.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B00000000000000000003 /* ref shared DemoData.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = DemoData.swift;
+			path = ../ios/Nightdial/DemoData.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B00000000000000000004 /* ref shared DemoScene.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = DemoScene.swift;
+			path = ../ios/Nightdial/DemoScene.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B00000000000000000005 /* ref shared Emby.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Emby.swift;
+			path = ../ios/Nightdial/Emby.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B00000000000000000006 /* ref shared M3U.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = M3U.swift;
+			path = ../ios/Nightdial/M3U.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B00000000000000000007 /* ref shared Models.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Models.swift;
+			path = ../ios/Nightdial/Models.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B00000000000000000008 /* ref shared OnDemandModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = OnDemandModel.swift;
+			path = ../ios/Nightdial/OnDemandModel.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B00000000000000000009 /* ref shared Player.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Player.swift;
+			path = ../ios/Nightdial/Player.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B0000000000000000000A /* ref shared SceneData.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SceneData.swift;
+			path = ../ios/Nightdial/SceneData.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B0000000000000000000B /* ref shared Storage.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Storage.swift;
+			path = ../ios/Nightdial/Storage.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B0000000000000000000C /* ref shared Theme.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Theme.swift;
+			path = ../ios/Nightdial/Theme.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B0000000000000000000D /* ref shared VodPlayer.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = VodPlayer.swift;
+			path = ../ios/Nightdial/VodPlayer.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B0000000000000000000E /* ref shared XtreamClient.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = XtreamClient.swift;
+			path = ../ios/Nightdial/XtreamClient.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B0000000000000000000F /* ref own NightdialTVApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NightdialTVApp.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000010 /* ref own Remote.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Remote.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000011 /* ref own TVFullScreen.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVFullScreen.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000012 /* ref own TVGuide.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVGuide.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000013 /* ref own TVKit.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVKit.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000014 /* ref own TVLibrary.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVLibrary.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000015 /* ref own TVMenu.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVMenu.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000016 /* ref own TVModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVModel.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000017 /* ref own TVMovies.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVMovies.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000018 /* ref own TVPanel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVPanel.swift;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000019 /* ref own TVPanels.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVPanels.swift;
+			sourceTree = "<group>";
+		};
+		7D2B0000000000000000001A /* ref own TVRootView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVRootView.swift;
+			sourceTree = "<group>";
+		};
+		7D2B0000000000000000001B /* ref own TVTitle.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TVTitle.swift;
+			sourceTree = "<group>";
+		};
+		7D2B0000000000000000001C /* ref test NightdialTVUITests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NightdialTVUITests.swift;
+			sourceTree = "<group>";
+		};
+		7D2B0000000000000000001D /* ref shared assets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			name = Shared.xcassets;
+			path = ../ios/Nightdial/Assets.xcassets;
+			sourceTree = SOURCE_ROOT;
+		};
+		7D2B0000000000000000001E /* ref icons */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Icons.xcassets;
+			sourceTree = "<group>";
+		};
+		7D2B0000000000000000001F /* ref plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000020 /* product app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = NightdialTV.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7D2B00000000000000000021 /* product tests */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = NightdialTVUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7D2B00000000000000000047 /* frameworks app */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D2B00000000000000000048 /* frameworks tests */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7D2B00000000000000000040 /* group shared */ = {
+			isa = PBXGroup;
+			children = (
+				7D2B00000000000000000001,
+				7D2B00000000000000000002,
+				7D2B00000000000000000003,
+				7D2B00000000000000000004,
+				7D2B00000000000000000005,
+				7D2B00000000000000000006,
+				7D2B00000000000000000007,
+				7D2B00000000000000000008,
+				7D2B00000000000000000009,
+				7D2B0000000000000000000A,
+				7D2B0000000000000000000B,
+				7D2B0000000000000000000C,
+				7D2B0000000000000000000D,
+				7D2B0000000000000000000E,
+				7D2B0000000000000000001D,
+			);
+			name = "Shared with iPhone";
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000041 /* group own */ = {
+			isa = PBXGroup;
+			children = (
+				7D2B0000000000000000000F,
+				7D2B00000000000000000010,
+				7D2B00000000000000000011,
+				7D2B00000000000000000012,
+				7D2B00000000000000000013,
+				7D2B00000000000000000014,
+				7D2B00000000000000000015,
+				7D2B00000000000000000016,
+				7D2B00000000000000000017,
+				7D2B00000000000000000018,
+				7D2B00000000000000000019,
+				7D2B0000000000000000001A,
+				7D2B0000000000000000001B,
+				7D2B0000000000000000001E,
+				7D2B0000000000000000001F,
+			);
+			path = NightdialTV;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000042 /* group tests */ = {
+			isa = PBXGroup;
+			children = (
+				7D2B0000000000000000001C,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000043 /* group products */ = {
+			isa = PBXGroup;
+			children = (
+				7D2B00000000000000000020,
+				7D2B00000000000000000021,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7D2B00000000000000000044 /* group main */ = {
+			isa = PBXGroup;
+			children = (
+				7D2B00000000000000000041,
+				7D2B00000000000000000040,
+				7D2B00000000000000000042,
+				7D2B00000000000000000043,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7D2B0000000000000000004D /* target app */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D2B0000000000000000004C;
+			buildPhases = (
+				7D2B00000000000000000045,
+				7D2B00000000000000000047,
+				7D2B00000000000000000049,
+				7D2B0000000000000000004B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NightdialTV;
+			productName = NightdialTV;
+			productReference = 7D2B00000000000000000020;
+			productType = "com.apple.product-type.application";
+		};
+		7D2B00000000000000000052 /* target tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D2B00000000000000000051;
+			buildPhases = (
+				7D2B00000000000000000046,
+				7D2B00000000000000000048,
+				7D2B0000000000000000004A,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D2B00000000000000000050,
+			);
+			name = NightdialTVUITests;
+			productName = NightdialTVUITests;
+			productReference = 7D2B00000000000000000021;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7D2B0000000000000000004E /* project */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					7D2B0000000000000000004D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					7D2B00000000000000000052 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 7D2B0000000000000000004D;
+					};
+				};
+			};
+			buildConfigurationList = 7D2B00000000000000000053;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 7D2B00000000000000000044;
+			productRefGroup = 7D2B00000000000000000043;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7D2B0000000000000000004D,
+				7D2B00000000000000000052,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7D2B00000000000000000049 /* resources app */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D2B0000000000000000003E,
+				7D2B0000000000000000003F,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D2B0000000000000000004A /* resources tests */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		7D2B0000000000000000004B /* embed vlc */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			name = "Put VLCKit inside the app";
+			alwaysOutOfDate = 1;
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "set -euo pipefail\nfw=\"$PROJECT_DIR/Vendor/vlc-$PLATFORM_NAME/TVVLCKit.framework\"\n[ -d \"$fw\" ] || { echo \"error: run ./fetch-vlckit.sh first\"; exit 1; }\nto=\"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH\"\nmkdir -p \"$to\"\nrsync -a --delete --exclude Headers --exclude PrivateHeaders --exclude Modules --exclude '*.bcsymbolmap' \"$fw\" \"$to/\"\nif [ \"${CODE_SIGNING_ALLOWED:-NO}\" = YES ] && [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ]; then\n  codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --timestamp=none \"$to/TVVLCKit.framework\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7D2B00000000000000000045 /* sources app */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D2B00000000000000000022,
+				7D2B00000000000000000023,
+				7D2B00000000000000000024,
+				7D2B00000000000000000025,
+				7D2B00000000000000000026,
+				7D2B00000000000000000027,
+				7D2B00000000000000000028,
+				7D2B00000000000000000029,
+				7D2B0000000000000000002A,
+				7D2B0000000000000000002B,
+				7D2B0000000000000000002C,
+				7D2B0000000000000000002D,
+				7D2B0000000000000000002E,
+				7D2B0000000000000000002F,
+				7D2B00000000000000000030,
+				7D2B00000000000000000031,
+				7D2B00000000000000000032,
+				7D2B00000000000000000033,
+				7D2B00000000000000000034,
+				7D2B00000000000000000035,
+				7D2B00000000000000000036,
+				7D2B00000000000000000037,
+				7D2B00000000000000000038,
+				7D2B00000000000000000039,
+				7D2B0000000000000000003A,
+				7D2B0000000000000000003B,
+				7D2B0000000000000000003C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D2B00000000000000000046 /* sources tests */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D2B0000000000000000003D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7D2B00000000000000000050 /* dependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D2B0000000000000000004D;
+			targetProxy = 7D2B0000000000000000004F;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		7D2B00000000000000000054 /* debug project */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				SDKROOT = appletvos;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7D2B00000000000000000055 /* release project */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				SDKROOT = appletvos;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7D2B00000000000000000056 /* debug app */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Vendor/vlc-$(PLATFORM_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NightdialTV/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Nightdial;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-framework",
+					TVVLCKit,
+					"-framework",
+					QuartzCore,
+					"-framework",
+					CoreText,
+					"-framework",
+					AVFoundation,
+					"-framework",
+					Security,
+					"-framework",
+					CFNetwork,
+					"-framework",
+					AudioToolbox,
+					"-framework",
+					OpenGLES,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					VideoToolbox,
+					"-framework",
+					CoreMedia,
+					"-lc++",
+					"-lxml2",
+					"-lz",
+					"-lbz2",
+					"-liconv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.nightdial.tv;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		7D2B00000000000000000057 /* release app */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Vendor/vlc-$(PLATFORM_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NightdialTV/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Nightdial;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-framework",
+					TVVLCKit,
+					"-framework",
+					QuartzCore,
+					"-framework",
+					CoreText,
+					"-framework",
+					AVFoundation,
+					"-framework",
+					Security,
+					"-framework",
+					CFNetwork,
+					"-framework",
+					AudioToolbox,
+					"-framework",
+					OpenGLES,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					VideoToolbox,
+					"-framework",
+					CoreMedia,
+					"-lc++",
+					"-lxml2",
+					"-lz",
+					"-lbz2",
+					"-liconv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.nightdial.tv;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		7D2B00000000000000000058 /* debug tests */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.nightdial.tv.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = NightdialTV;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+			};
+			name = Debug;
+		};
+		7D2B00000000000000000059 /* release tests */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.nightdial.tv.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = NightdialTV;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7D2B00000000000000000053 /* configs project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D2B00000000000000000054,
+				7D2B00000000000000000055,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D2B0000000000000000004C /* configs app */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D2B00000000000000000056,
+				7D2B00000000000000000057,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D2B00000000000000000051 /* configs tests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D2B00000000000000000058,
+				7D2B00000000000000000059,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7D2B0000000000000000004E /* Project object */;
+}
