@@ -64,7 +64,7 @@ struct Hero: View {
 
     var body: some View {
         let ch = app.focusedChannel ?? app.playingChannel
-        VStack(alignment: .leading, spacing: 11) {
+        VStack(alignment: .leading, spacing: 6) {
             if let ch { details(ch, app.focusedChannel != nil ? app.focusedProgram : app.program(for: ch, at: app.now)) } else if app.provider == nil {
                 Text("Welcome to Nightdial").font(.cond(33, .semibold)).foregroundStyle(Theme.fg)
                 Text("Add a playlist to start watching.").font(.ui(15)).foregroundStyle(Theme.fg2)
@@ -72,7 +72,7 @@ struct Hero: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 28)
-        .padding(.vertical, 22)
+        .padding(.vertical, 18)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(back)
         .clipped()
@@ -88,11 +88,11 @@ struct Hero: View {
             Spacer(minLength: 20)
             Text(Fmt.time(app.now, app.clock24)).font(.cond(26, .semibold)).foregroundStyle(Theme.fg).monospacedDigit()
         }
-        Text(p?.title ?? ch.name).font(.cond(33, .semibold)).foregroundStyle(Theme.fg).lineLimit(1)
+        Text(p?.title ?? ch.name).font(.cond(33, .semibold)).foregroundStyle(Theme.fg).lineLimit(1).padding(.vertical, -10)
         ProgramFacts(channel: ch, program: p)
         if let p, p.isNow(app.now) { TVProgress(value: app.progress(p)).padding(.vertical, 3) }
         if let d = p?.desc, !d.isEmpty {
-            Text(d).font(.ui(14.5)).foregroundStyle(Theme.fg2).lineLimit(2).lineSpacing(2)
+            Text(d).font(.ui(14)).foregroundStyle(Theme.fg2).lineLimit(2).lineSpacing(-3).fixedSize(horizontal: false, vertical: true)
         }
         if let p, let n = app.next(after: p, on: ch) {
             HStack(spacing: 8) {

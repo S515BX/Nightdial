@@ -267,7 +267,7 @@ struct PanelView: View {
         case .note: return wrappedHeight(r.title, TFont.ui(13), width - 28) + 22
         case .field: return 128
         case .button: return 88
-        case .tiles: return r.tileHeight + 14
+        case .tiles: return r.tileHeight + (r.id == "kind" ? 34 : 14)
         case .item: return r.sub == nil ? 74 : 92
         }
     }

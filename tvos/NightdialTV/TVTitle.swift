@@ -307,7 +307,7 @@ struct TitleScreen: View {
                 RemoteList(layout: RowLayout(count: state.episodes.count, height: 158), selected: state.episode) { k in
                     if state.episodes.indices.contains(k) { row(state.episodes[k], state.zone == .episodes && state.episode == k) }
                 }
-                .frame(height: 1080 - 640)
+                .frame(height: state.seasons.count > 1 ? 470 : 490)
                 .id(state.season)
             }
             .padding(.top, 14)

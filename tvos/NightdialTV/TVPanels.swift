@@ -410,7 +410,7 @@ enum TVPanels {
             rows += rowsOf(Themes.all.filter { !$0.season }, 4, "theme", 158, theme)
             rows.append(.header("Holidays"))
             rows += rowsOf(Themes.all.filter { $0.season }, 4, "season", 158, theme)
-            rows.append(PanelRow(id: "auto", icon: "calendar", title: "Holiday themes by themselves", on: look.autoSeason, press: { look.autoSeason.toggle() }))
+            rows.append(PanelRow(id: "auto", icon: "calendar", title: "Automatic holiday themes", on: look.autoSeason, press: { look.autoSeason.toggle() }))
             rows.append(.note(seasonNote, id: "season-note"))
             rows.append(.header("Size"))
             rows += rowsOf(Look.sizes.map { ($0.0, $0.1) }, 4, "size", 72) { s in PanelTile(id: s.0, look: .text(s.1, font: nil), selected: look.size == s.0) { look.size = s.0 } }

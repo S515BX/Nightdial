@@ -164,8 +164,11 @@ final class NightdialTVUITests: XCTestCase {
         press(.select)
         wait(1.2)
         if let name { shot(name) }
-        app.typeText(text + "\n")
-        wait(1.2)
+        app.typeText(text)
+        wait(0.5)
+        press(.down, 4, pause: 0.35)       // to the keyboard's own "done" button
+        press(.select)
+        wait(1.5)
     }
 
     func test4LiveTV() {
@@ -284,5 +287,10 @@ final class NightdialTVUITests: XCTestCase {
         app.activate()
         wait(5)
         shot("71-back-again")
+        wait(8)
+        shot("72-back-later")
+        see("hero")
+        press(.down)
+        shot("73-remote-works")
     }
 }

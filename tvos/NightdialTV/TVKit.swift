@@ -195,7 +195,7 @@ struct TVPoster: View {
             LinearGradient(colors: [Color(hue: wrap(hue), saturation: 0.55, brightness: 0.45), Color(hue: wrap(hue + 50), saturation: 0.6, brightness: 0.2)],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
             if showTitle {
-                Text(name).font(.cond(13.5, .semibold)).foregroundStyle(.white.opacity(0.95)).multilineTextAlignment(.center).lineLimit(4).padding(16)
+                Text(name).font(.cond(12.5, .semibold)).foregroundStyle(.white.opacity(0.95)).multilineTextAlignment(.center).lineLimit(4).minimumScaleFactor(0.7).padding(12)
             }
             if url != nil { WebPicture(url: url, side: max(size.width, size.height)) }
         }
